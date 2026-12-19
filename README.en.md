@@ -1,4 +1,4 @@
-# yuy · 元悠
+# yuy
 
 [中文](README.md) · [English](README.en.md) · [Join the community](#join-the-community) · [Where to contribute](#where-to-contribute) · [Local example](examples/minimal.js)
 

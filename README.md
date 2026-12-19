@@ -1,4 +1,4 @@
-# yuy · 元悠
+# yuy
 
 [中文](README.md) · [English](README.en.md) · [参与共创](#参与共创) · [选择参与方向](#选择你想参与的方向) · [查看示例](examples/minimal.js)
 
