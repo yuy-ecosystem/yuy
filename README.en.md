@@ -4,15 +4,15 @@
 
 **yuy is an early AI creation Harness.** A host supplies model and MCP adapters, authorization decisions and existing capability calls. It can swap the renderer and optionally supply a post-processing provider. The [local example](examples/minimal.js) uses stand-ins for these services.
 
-Jiezi uses the product’s existing code-plugin path. Rule and content mods are use cases for that path. Product authorization still needs to be wired into it. This library introduces no plugin package format, registry, sandbox or loader.
+Jiezi uses the product’s existing code-plugin path. Rule and content mods are use cases for that path. The product now supports calls to Jiezi with explicit authorization. This Harness still uses a simulated host in the example and has yet to connect to the product. This library introduces no plugin package format, registry, sandbox or loader.
 
 ## The three projects
 
 | Project | Role |
 | --- | --- |
-| `yuy` | AI creation Harness and host adapters with replaceable Renderer and PostProcessing Provider interfaces |
-| `yuy-engine` | Scene recipes that LLMs can read and edit, capability registration, materials, textures and scene construction |
-| `yuy-civ` | Agent societies and collaboration, memory, relationships and the evolution of working methods |
+| [yuy](https://github.com/YIncg03/yuy-harness) | AI creation Harness and host adapters with replaceable Renderer and PostProcessing Provider interfaces |
+| [Data Engine](https://github.com/YIncg03/data-engine) | Scene recipes that LLMs can read and edit, capability registration, materials, textures and scene construction |
+| [yuy-civ](https://github.com/YIncg03/yuy-civ) | A protocol for sharing alternatives, outcomes and reasons for corrections so AI companions can refine and reuse methods |
 
 The host chooses which libraries to combine through adapters, avoiding circular dependencies.
 
@@ -102,7 +102,11 @@ Automated tests cover model and MCP adapter calls, denial without invoking the c
 
 ## Contributing
 
-This repository is local only. Send host adapter examples, interface proposals or reproducible test cases to [contact@yuanyou.cloud](mailto:contact@yuanyou.cloud).
+We’d love to hear where you got stuck connecting a host. A minimal example helps us improve the interface together.
+
+Email [contact@yuanyou.cloud](mailto:contact@yuanyou.cloud), search QQ for YuanYou group `1138467596`, or scan the code to join.
+
+<a href="docs/assets/yuanyou-qq-group-1138467596.jpg"><img src="docs/assets/yuanyou-qq-group-1138467596.jpg" alt="YuanYou QQ group 1138467596 QR code" width="280"></a>
 
 ## License
 

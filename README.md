@@ -4,15 +4,15 @@
 
 **yuy 是面向 AI 创作的早期 Harness 骨架。** 宿主提供模型与 MCP 适配器、授权决策和已有能力的调用回调，可以更换渲染器，按需接入后处理提供方。[本地示例](examples/minimal.js)用替身演示这些接口。
 
-芥子沿用产品现有的代码插件调用路径。规则模组和内容模组是这条路径的使用场景，产品侧的授权接线仍待完成。本库不新增插件包格式、登记表、沙盒或加载器。
+芥子沿用产品现有的代码插件调用路径。规则模组和内容模组是这条路径的使用场景，产品侧现已支持在明确授权后调用芥子。这个 Harness 尚未接入产品，示例使用模拟宿主。本库不新增插件包格式、登记表、沙盒或加载器。
 
 ## 三个项目的边界
 
 | 项目 | 职责 |
 | --- | --- |
-| `yuy` | AI 创作 Harness 与宿主适配，提供可替换的 Renderer 和 PostProcessing Provider 接口 |
-| `yuy-engine` | LLM 可读写的场景配方、能力登记、材质、纹理与场景构建 |
-| `yuy-civ` | 智能体社会与协作、记忆、关系和方法演化 |
+| [yuy](https://github.com/YIncg03/yuy-harness) | AI 创作 Harness 与宿主适配，提供可替换的 Renderer 和 PostProcessing Provider 接口 |
+| [数据引擎](https://github.com/YIncg03/data-engine) | LLM 可读写的场景配方、能力登记、材质、纹理与场景构建 |
+| [yuy-civ](https://github.com/YIncg03/yuy-civ) | 用过程协议记录和交换备选做法、结果与纠正依据，让 AI 伙伴能复用和改进经验 |
 
 宿主按需通过适配器组合各库，避免循环依赖。
 
@@ -102,7 +102,11 @@ node examples/minimal.js
 
 ## 参与共创
 
-本仓库目前仅在本地维护。欢迎把宿主适配示例、接口建议或可复现的测试用例发到 [contact@yuanyou.cloud](mailto:contact@yuanyou.cloud)。
+欢迎分享你接入宿主时遇到的问题。一个最小示例就能帮助我们一起改进接口。
+
+请写信至 [contact@yuanyou.cloud](mailto:contact@yuanyou.cloud)，或在 QQ 搜索元悠群 `1138467596`，也可以扫码加入。
+
+<a href="docs/assets/yuanyou-qq-group-1138467596.jpg"><img src="docs/assets/yuanyou-qq-group-1138467596.jpg" alt="元悠 QQ 群 1138467596 二维码" width="280"></a>
 
 ## 许可证
 
