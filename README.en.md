@@ -1,8 +1,10 @@
-# 元悠 / YuanYou · yuy-harness
+# yuy · YuanYou
 
-[中文](README.md) · [English](README.en.md) · [Join the community](#join-the-community) · [Local example](examples/minimal.js)
+[中文](README.md) · [English](README.en.md) · [Join the community](#join-the-community) · [Where to contribute](#where-to-contribute) · [Local example](examples/minimal.js)
 
-**Tell your AI companion what you want to make, in your own words.** YuanYou lets you edit the result by hand and reuse what works on your next project. You can start without learning to write prompts.
+**YuanYou is an all-in-one AI-native creation platform and a community hub for sharing work, tools and know-how.** [yuy](https://github.com/YIncg03/yuy-harness) is its main open-source project and the place to get involved.
+
+Start with an idea in your own words. You and your AI companion can use tools, build a world and edit it by hand without first learning to write prompts. When you share a project, you can pass along how you made it and how you tested it. Someone else can pick up where you left off and add new capabilities.
 
 > “Turn this shop by the ferry into a teahouse. I want two seats with a view of the river and enough room to serve tea.”
 
@@ -22,9 +24,9 @@ The Workshop is where you can find parts, skills and game mechanics that other c
 
 With **元碎片** (Yuan fragments), creators can combine skills and plugins into new tools or game mechanics. Your companion can use existing tools through MCP. With your explicit permission, existing code plugins can call into Jiezi to add content or change rules. One plugin might add a tea set. Another might let guests order tea.
 
-## Run the host example locally
+## Run a creation session locally
 
-[yuy-harness](https://github.com/YIncg03/yuy-harness) is YuanYou’s main open-source project and the starting point for exploring the product and contributing to it. This repository provides **a runnable reference implementation and interfaces for coordinating calls to a host application**. The host supplies the model, tools and renderer. The example uses a simulated host and runs independently of the YuanYou desktop app.
+This repository includes a runnable module that coordinates calls to a host application. [`createHarness(host)`](src/index.js) is the entry point to this reference implementation and its interfaces. The host supplies the model, tools and renderer. The [local example](examples/minimal.js) uses a simulated host and runs independently of the YuanYou desktop app.
 
 From the repository root, run the following commands with Node.js 18 or later. You don’t need to install dependencies or configure a model key.
 
@@ -39,22 +41,22 @@ Try replacing `move the selected object` with `turn the table` and run it again.
 
 ### Connect your application
 
-Start with [`createHarness(host)`](src/index.js). Your application supplies the model, MCP tool service, permission checks and renderer. The harness coordinates the calls.
+Pass your application’s model, MCP, permission and renderer adapters to `createHarness(host)` to get the following interfaces.
 
-| Task | How the harness handles it |
+| Task | What the module calls |
 | --- | --- |
 | Switch models or connect tools | `requestModel` calls `model.complete`. `listMcpTools` and `callMcpTool` forward to `mcp.listTools` and `mcp.callTool`. The host handles tool permissions. |
 | Invoke an existing capability | `invokeCapability` first calls `permissions.authorize(capability, request)`. Only the boolean `true` allows the call to `host.invokeCapability`. Any other return value yields `permission-denied`. |
-| Preview, confirm or undo an edit | `createCreationSession()` delegates `preview`, `confirm` and `undo` to a replaceable `renderer`. If the host supplies a post-processing provider, the harness calls `postProcessor.process` after a successful preview. |
+| Preview, confirm or undo an edit | `createCreationSession()` delegates `preview`, `confirm` and `undo` to a replaceable `renderer`. If the host supplies a post-processing provider, the module calls `postProcessor.process` after a successful preview. |
 
 The [tests](test/harness.test.js) illustrate two details worth keeping in mind. A denied request never reaches the host’s capability callback. A successful `confirm()` clears the pending token, so keep the `token` from the preview and pass it to `undo(token)` to undo a confirmed edit.
 
-### Two optional libraries
+## Where to contribute
 
-The example runs on its own. Depending on what you want to build, you can bring in either or both of YuanYou’s supporting libraries.
+Come to [yuy](https://github.com/YIncg03/yuy-harness) to share a project, compare notes or extend a tool. For work on scene construction or shared experience, YuanYou has two optional libraries. You can use either independently. The example above runs without them.
 
-- [data-engine](https://github.com/YIncg03/data-engine) builds scenes from recipes that models can read and edit. Parts, materials and textures describe the table, and the scene recipe specifies where it goes.
-- [yuy-civ](https://github.com/YIncg03/yuy-civ) defines a protocol for sharing experience. It records alternatives, outcomes and the reasons behind corrections, such as why you turned the table and how you checked the aisle.
+- **Build scenes.** Scene creators and engine developers can start with [data-engine](https://github.com/YIncg03/data-engine). You and your model can edit the same scene recipe. Parts, materials and textures describe the table, and the recipe specifies where it goes.
+- **Share experience.** If you want companions to learn from methods others have tested, help shape the protocol in [yuy-civ](https://github.com/YIncg03/yuy-civ). It records alternatives, outcomes and the reasons behind corrections, such as why you turned the table and how you checked the aisle.
 
 ## What we hope to build together
 
