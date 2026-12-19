@@ -1,8 +1,8 @@
-# yuy · YuanYou
+# yuy · 元悠
 
 [中文](README.md) · [English](README.en.md) · [Join the community](#join-the-community) · [Where to contribute](#where-to-contribute) · [Local example](examples/minimal.js)
 
-**YuanYou is an all-in-one AI-native creation platform and a community hub for sharing work, tools and know-how.** [yuy](https://github.com/YIncg03/yuy-harness) is its main open-source project and the place to get involved.
+**YuanYou is an all-in-one AI-native creation platform and a community hub for sharing work, tools and know-how.** [yuy](https://github.com/YIncg03/yuy) is its main open-source project and the place to get involved.
 
 Start with an idea in your own words. You and your AI companion can use tools, build a world and edit it by hand without first learning to write prompts. When you share a project, you can pass along how you made it and how you tested it. Someone else can pick up where you left off and add new capabilities.
 
@@ -14,7 +14,7 @@ Imagine laying out the teahouse with your companion. In your companion’s first
 
 The next shop might have a different floor plan. You and your companion can still use the same test. **Test the aisle with the chairs pulled out.**
 
-[Describe what you’d like to make](https://github.com/YIncg03/yuy-harness/issues) · [Contribute code](https://github.com/YIncg03/yuy-harness/pulls) · [Email the maintainers](mailto:contact@yuanyou.cloud)
+[Describe what you’d like to make](https://github.com/YIncg03/yuy/issues) · [Contribute code](https://github.com/YIncg03/yuy/pulls) · [Email the maintainers](mailto:contact@yuanyou.cloud)
 
 ## Creating in YuanYou
 
@@ -53,7 +53,7 @@ The [tests](test/harness.test.js) illustrate two details worth keeping in mind. 
 
 ## Where to contribute
 
-Come to [yuy](https://github.com/YIncg03/yuy-harness) to share a project, compare notes or extend a tool. For work on scene construction or shared experience, YuanYou has two optional libraries. You can use either independently. The example above runs without them.
+Come to [yuy](https://github.com/YIncg03/yuy) to share a project, compare notes or extend a tool. For work on scene construction or shared experience, YuanYou has two optional libraries. You can use either independently. The example above runs without them.
 
 - **Build scenes.** Scene creators and engine developers can start with [data-engine](https://github.com/YIncg03/data-engine). You and your model can edit the same scene recipe. Parts, materials and textures describe the table, and the recipe specifies where it goes.
 - **Share experience.** If you want companions to learn from methods others have tested, help shape the protocol in [yuy-civ](https://github.com/YIncg03/yuy-civ). It records alternatives, outcomes and the reasons behind corrections, such as why you turned the table and how you checked the aisle.
@@ -70,7 +70,7 @@ In the longer term, we want people to use what they build in Jiezi to reshape th
 
 Tell us what you’d like to make and how you’d know it works. We also welcome long-term maintainers for the examples, host adapters and tests.
 
-- [Open an issue](https://github.com/YIncg03/yuy-harness/issues) to discuss an idea or [submit a pull request](https://github.com/YIncg03/yuy-harness/pulls) with a change.
+- [Open an issue](https://github.com/YIncg03/yuy/issues) to discuss an idea or [submit a pull request](https://github.com/YIncg03/yuy/pulls) with a change.
 - Email [contact@yuanyou.cloud](mailto:contact@yuanyou.cloud) · X [@YIncg03](https://x.com/YIncg03) · Xiaohongshu `qingxian_dev` · Bilibili `轻弦_dev`
 - Search QQ for YuanYou group **1138467596** or scan the code to join.
 

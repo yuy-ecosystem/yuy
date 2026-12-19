@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md) · [参与共创](#参与共创) · [选择参与方向](#选择你想参与的方向) · [查看示例](examples/minimal.js)
 
-**元悠是一个综合 AI 原生创作平台，也是汇聚作品、工具和经验的生态集散地。** [yuy](https://github.com/YIncg03/yuy-harness) 是元悠的主开源项目和共创入口。
+**元悠是一个综合 AI 原生创作平台，也是汇聚作品、工具和经验的生态集散地。** [yuy](https://github.com/YIncg03/yuy) 是元悠的主开源项目和共创入口。
 
 不用先学一套提示词。用自己的话告诉 AI 伙伴你想做什么。你们可以一起调用工具、搭建世界，你也可以亲手把作品改到满意。分享作品时，还能把做法和验收经验一起留下，让下一个人接着改，或给它添上新能力。
 
@@ -14,7 +14,7 @@
 
 下次换了店面，桌椅得重新摆。你和伙伴却可以沿用同一个办法——**想知道过道够不够宽，先把椅子拉开，再走一遍。**
 
-[来聊聊你想做的作品](https://github.com/YIncg03/yuy-harness/issues) · [一起改进代码](https://github.com/YIncg03/yuy-harness/pulls) · [联系维护者](mailto:contact@yuanyou.cloud)
+[来聊聊你想做的作品](https://github.com/YIncg03/yuy/issues) · [一起改进代码](https://github.com/YIncg03/yuy/pulls) · [联系维护者](mailto:contact@yuanyou.cloud)
 
 ## 在元悠里继续创作
 
@@ -53,7 +53,7 @@ npm test
 
 ## 选择你想参与的方向
 
-想做作品、分享经验或扩展工具，欢迎在 [yuy](https://github.com/YIncg03/yuy-harness) 参与共创。下面两个子库可以按需选用，运行上面的示例无需安装它们。
+想做作品、分享经验或扩展工具，欢迎在 [yuy](https://github.com/YIncg03/yuy) 参与共创。下面两个子库可以按需选用，运行上面的示例无需安装它们。
 
 - **构建作品**。场景创作者和引擎开发者可以从 [data-engine](https://github.com/YIncg03/data-engine) 的场景配方入手。你和模型都能读写配方，用构件、材质和纹理描述茶桌，决定它摆在哪里。
 - **分享经验**。想让伙伴复用别人验证过的做法，欢迎参与 [yuy-civ](https://github.com/YIncg03/yuy-civ) 的经验协议设计。它记录备选做法、结果和纠正依据，比如桌子为什么转了个方向、怎样验证过道够宽。
@@ -70,7 +70,7 @@ npm test
 
 欢迎带着一件想做的作品来，告诉我们你会怎样判断它做成了。也欢迎你和我们一起长期维护示例、宿主适配器和测试。
 
-- 在本仓[提交 Issue](https://github.com/YIncg03/yuy-harness/issues) 讨论需求，或[提交 PR](https://github.com/YIncg03/yuy-harness/pulls) 分享改进。
+- 在本仓[提交 Issue](https://github.com/YIncg03/yuy/issues) 讨论需求，或[提交 PR](https://github.com/YIncg03/yuy/pulls) 分享改进。
 - 邮箱 [contact@yuanyou.cloud](mailto:contact@yuanyou.cloud) · X [@YIncg03](https://x.com/YIncg03) · 小红书 `qingxian_dev` · B站 `轻弦_dev`
 - 在 QQ 搜索元悠群 **1138467596**，或扫码加入。
 
