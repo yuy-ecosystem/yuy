@@ -1,113 +1,79 @@
-# yuy
+# 元悠 / YuanYou · yuy-harness
 
-[中文](README.md) · [English](README.en.md) · [contact@yuanyou.cloud](mailto:contact@yuanyou.cloud)
+[中文](README.md) · [English](README.en.md) · [Join the community](#join-the-community) · [Local example](examples/minimal.js)
 
-**yuy is an early AI creation Harness.** A host supplies model and MCP adapters, authorization decisions and existing capability calls. It can swap the renderer and optionally supply a post-processing provider. The [local example](examples/minimal.js) uses stand-ins for these services.
+**Tell your AI companion what you want to make, in your own words.** YuanYou lets you edit the result by hand and reuse what works on your next project. You can start without learning to write prompts.
 
-Jiezi uses the product’s existing code-plugin path. Rule and content mods are use cases for that path. The product now supports calls to Jiezi with explicit authorization. This Harness still uses a simulated host in the example and has yet to connect to the product. This library introduces no plugin package format, registry, sandbox or loader.
+> “Turn this shop by the ferry into a teahouse. I want two seats with a view of the river and enough room to serve tea.”
 
-## The three projects
+You can start building in **Jiezi**, YuanYou’s 3D world. Liuqiao Ferry is an early interactive demo of world streaming. You can explore what’s nearby while more detail loads farther out, then make the place your own.
 
-| Project | Role |
+Imagine laying out the teahouse with your companion. In your companion’s first layout, the aisle looks wide enough until someone pulls out a chair. Now you can’t get from the counter to the window. You turn the table, pull the chairs out again and walk the route. There’s room to pass and both seats still face the river.
+
+The next shop might have a different floor plan. You and your companion can still use the same test. **Test the aisle with the chairs pulled out.**
+
+[Describe what you’d like to make](https://github.com/YIncg03/yuy-harness/issues) · [Contribute code](https://github.com/YIncg03/yuy-harness/pulls) · [Email the maintainers](mailto:contact@yuanyou.cloud)
+
+## Creating in YuanYou
+
+You choose the model. Your companion can draw on long-term memory to recall your preferences and past corrections. Your work and personal memories stay local by default. You decide what to share.
+
+The Workshop is where you can find parts, skills and game mechanics that other creators have shared. You might publish the furniture recipe along with your aisle test. A bookseller who tries it might send back a question that improves the test for everyone. Can a customer still get past someone browsing the bottom shelf?
+
+With **元碎片** (Yuan fragments), creators can combine skills and plugins into new tools or game mechanics. Your companion can use existing tools through MCP. With your explicit permission, existing code plugins can call into Jiezi to add content or change rules. One plugin might add a tea set. Another might let guests order tea.
+
+## Run the host example locally
+
+[yuy-harness](https://github.com/YIncg03/yuy-harness) is YuanYou’s main open-source project and the starting point for exploring the product and contributing to it. This repository provides **a runnable reference implementation and interfaces for coordinating calls to a host application**. The host supplies the model, tools and renderer. The example uses a simulated host and runs independently of the YuanYou desktop app.
+
+From the repository root, run the following commands with Node.js 18 or later. You don’t need to install dependencies or configure a model key.
+
+```sh
+node examples/minimal.js
+npm test
+```
+
+The [example](examples/minimal.js) asks to move the selected object. The simulated renderer puts the draft in the `image` field. The terminal prints a preview object followed by a confirmation. Look for `example-revision` in both results to see which preview the host confirmed.
+
+Try replacing `move the selected object` with `turn the table` and run it again. The new text will appear in `preview.image.proposal`.
+
+### Connect your application
+
+Start with [`createHarness(host)`](src/index.js). Your application supplies the model, MCP tool service, permission checks and renderer. The harness coordinates the calls.
+
+| Task | How the harness handles it |
 | --- | --- |
-| [yuy](https://github.com/YIncg03/yuy-harness) | AI creation Harness and host adapters with replaceable Renderer and PostProcessing Provider interfaces |
-| [Data Engine](https://github.com/YIncg03/data-engine) | Scene recipes that LLMs can read and edit, capability registration, materials, textures and scene construction |
-| [yuy-civ](https://github.com/YIncg03/yuy-civ) | A protocol for sharing alternatives, outcomes and reasons for corrections so AI companions can refine and reuse methods |
+| Switch models or connect tools | `requestModel` calls `model.complete`. `listMcpTools` and `callMcpTool` forward to `mcp.listTools` and `mcp.callTool`. The host handles tool permissions. |
+| Invoke an existing capability | `invokeCapability` first calls `permissions.authorize(capability, request)`. Only the boolean `true` allows the call to `host.invokeCapability`. Any other return value yields `permission-denied`. |
+| Preview, confirm or undo an edit | `createCreationSession()` delegates `preview`, `confirm` and `undo` to a replaceable `renderer`. If the host supplies a post-processing provider, the harness calls `postProcessor.process` after a successful preview. |
 
-The host chooses which libraries to combine through adapters, avoiding circular dependencies.
+The [tests](test/harness.test.js) illustrate two details worth keeping in mind. A denied request never reaches the host’s capability callback. A successful `confirm()` clears the pending token, so keep the `token` from the preview and pass it to `undo(token)` to undo a confirmed edit.
 
-## Creation in YuanYou
+### Two optional libraries
 
-Liuqiao Ferry in YuanYou Jiezi is an early technical demo of a streaming world. Nearby areas become interactive first, and more detail loads as you explore.
+The example runs on its own. Depending on what you want to build, you can bring in either or both of YuanYou’s supporting libraries.
 
-Our goal is for a creator to ask an AI companion to turn a riverside shop into a tea house, reuse woodwork from the workshop and compare seating layouts. The creator could then share the chosen layout and its recipe in the workshop. Others could try it, report narrow aisles in the community and contribute a revised layout.
+- [data-engine](https://github.com/YIncg03/data-engine) builds scenes from recipes that models can read and edit. Parts, materials and textures describe the table, and the scene recipe specifies where it goes.
+- [yuy-civ](https://github.com/YIncg03/yuy-civ) defines a protocol for sharing experience. It records alternatives, outcomes and the reasons behind corrections, such as why you turned the table and how you checked the aisle.
 
-## Implementation status
+## What we hope to build together
 
-The initial skeleton includes:
+An editable recipe and a repeatable test give the next creator a head start. They can spend tokens adapting the layout to a new room and skip rounds of trial and error. We call this goal **token equity**. Someone with a smaller budget should be able to use a lower-cost model and produce work that meets the same standard.
 
-- Host adapters for model requests and MCP tool discovery and calls.
-- A permission check followed by a callback to the host's existing capability route. Calls are denied unless authorization returns the literal value true.
-- A creation session that delegates preview, confirmation and undo to a host renderer, with an optional post-processing provider.
-- A minimal runnable example and automated tests.
+That’s how we envision an **AI-native ecosystem**. Creators share a method and explain when it works. Companions can read it, adapt it and check the result. The next person can bring an improvement back to the community.
 
-Known gaps:
+In the longer term, we want people to use what they build in Jiezi to reshape the world around them. A shopkeeper and a carpenter could bring the measurements and joinery of a real teahouse into Jiezi, try several layouts, then take their preferred design back to the shop to check the fit and build it.
 
-- The product's existing code-plugin invocation, account binding and permission interfaces have not been provided to this repository as a stable public contract. authorize and invokeCapability are proposed host adapter boundaries. They do not claim to match a product API or create a new registry.
-- Product integration must adapt the existing code-plugin path. The product owner must confirm which interface may be made public.
-- No model SDK, MCP SDK, renderer, post-processing implementation, persistence layer or UI is included.
-- The API is early stage. Compatibility guarantees and TypeScript declarations are not established.
+## Join the community
 
-## Minimal integration
+Tell us what you’d like to make and how you’d know it works. We also welcome long-term maintainers for the examples, host adapters and tests.
 
-Requires Node.js 18 or later. There are no runtime dependencies.
+- [Open an issue](https://github.com/YIncg03/yuy-harness/issues) to discuss an idea or [submit a pull request](https://github.com/YIncg03/yuy-harness/pulls) with a change.
+- Email [contact@yuanyou.cloud](mailto:contact@yuanyou.cloud) · X [@YIncg03](https://x.com/YIncg03) · Xiaohongshu `qingxian_dev` · Bilibili `轻弦_dev`
+- Search QQ for YuanYou group **1138467596** or scan the code to join.
 
-~~~sh
-npm test
-node examples/minimal.js
-~~~
-
-The host supplies its existing capability route and authorization decision. The names below belong only to the yuy adapter interface:
-
-~~~js
-import { createHarness } from './src/index.js';
-
-const harness = createHarness({
-  model: { complete: async (request) => ({ text: 'proposal' }) },
-  mcp: {
-    listTools: async () => [],
-    callTool: async (name, args) => ({ name, args }),
-  },
-  permissions: {
-    authorize: async (capability, context) =>
-      hostAuthorizationCheck(capability, context),
-  },
-  invokeCapability: async (request) =>
-    existingCodePluginCallPath(request),
-  renderer: {
-    preview: async (draft) => renderPreview(draft),
-    confirm: async (token) => acceptDraft(token),
-    undo: async (token) => undoAcceptedDraft(token),
-  },
-  postProcessor: {
-    process: async (preview, options) => applyEffects(preview, options),
-  },
-});
-
-const result = await harness.invokeCapability({
-  capability: 'scene.preview',
-  input: { target: 'object-1' },
-});
-if (!result.ok && result.error.code === 'permission-denied') {
-  console.log('The host denied this call');
-}
-
-const session = harness.createCreationSession();
-const preview = await session.preview({ operation: 'move', target: 'object-1' });
-if (preview.ok) await session.confirm(preview.token);
-~~~
-
-The permission adapter must return the literal value true before yuy invokes the host capability callback. This minimal gate does not replace product checks for identity, permission scope, code review, account state or execution safety. The host determines authorization for MCP tool calls.
-
-renderer.preview() may return a host-defined image reference or another preview result. yuy does not interpret images or judge visual quality. The renderer adapter defines confirmation and undo semantics. The product's real rendering path is not integrated here.
-
-## Development and tests
-
-~~~sh
-npm test
-node examples/minimal.js
-~~~
-
-Automated tests cover model and MCP adapter calls, denial without invoking the capability callback, callback order after authorization, and delegation of preview, post-processing, confirmation and undo. Tests use controlled host doubles. They do not represent product integration or real model and MCP service acceptance.
-
-## Contributing
-
-We’d love to hear where you got stuck connecting a host. A minimal example helps us improve the interface together.
-
-Email [contact@yuanyou.cloud](mailto:contact@yuanyou.cloud), search QQ for YuanYou group `1138467596`, or scan the code to join.
-
-<a href="docs/assets/yuanyou-qq-group-1138467596.jpg"><img src="docs/assets/yuanyou-qq-group-1138467596.jpg" alt="YuanYou QQ group 1138467596 QR code" width="280"></a>
+<a href="docs/assets/yuanyou-qq-group-1138467596.jpg"><img src="docs/assets/yuanyou-qq-group-1138467596.jpg" alt="QR code for YuanYou QQ group 1138467596" width="280"></a>
 
 ## License
 
-[Apache License 2.0](LICENSE).
+[Apache License 2.0](LICENSE)
