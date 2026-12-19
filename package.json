@@ -1,0 +1,12 @@
+{
+  "name": "yuy",
+  "version": "0.1.0",
+  "description": "AI creation harness and host adapter interfaces",
+  "type": "module",
+  "private": false,
+  "engines": { "node": ">=18" },
+  "exports": { ".": "./src/index.js" },
+  "scripts": { "test": "node --test" },
+  "license": "Apache-2.0",
+  "keywords": ["ai", "creation", "harness", "mcp", "host-adapter"]
+}
