@@ -1,3 +1,5 @@
+export { createPluginRegistry } from './plugin-registry.js';
+
 function requireMethod(target, method, label) {
   if (!target || typeof target[method] !== 'function') {
     throw new TypeError(`${label} must provide ${method}()`);
@@ -5,8 +7,7 @@ function requireMethod(target, method, label) {
 }
 
 /**
- * Build a small, model-agnostic host boundary. Product-specific plugin
- * registration, loading and sandboxing stay outside this package.
+ * 宿主可通过 host.plugins 接入插件登记器，加载与隔离由宿主负责。
  *
  * @param {object} host
  */
@@ -19,8 +20,12 @@ export function createHarness(host) {
   requireMethod(host?.renderer, 'preview', 'renderer adapter');
   requireMethod(host?.renderer, 'confirm', 'renderer adapter');
   requireMethod(host?.renderer, 'undo', 'renderer adapter');
+  if (host.plugins !== undefined) {
+    requireMethod(host.plugins, 'list', 'plugin registry');
+    requireMethod(host.plugins, 'invoke', 'plugin registry');
+  }
 
-  return Object.freeze({
+  const harness = {
     requestModel(request) {
       return host.model.complete(request);
     },
@@ -37,6 +42,14 @@ export function createHarness(host) {
       }
       return host.invokeCapability(request);
     },
+    ...(host.plugins ? {
+      listPlugins() {
+        return host.plugins.list();
+      },
+      invokePlugin(request) {
+        return host.plugins.invoke(request);
+      },
+    } : {}),
     createCreationSession() {
       let pendingToken = null;
       return Object.freeze({
@@ -65,5 +78,6 @@ export function createHarness(host) {
         },
       });
     },
-  });
+  };
+  return Object.freeze(harness);
 }
