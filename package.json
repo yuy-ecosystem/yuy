@@ -7,6 +7,6 @@
   "engines": { "node": ">=18" },
   "exports": { ".": "./src/index.js" },
   "scripts": { "test": "node --test" },
-  "license": "Apache-2.0",
+  "license": "MIT",
   "keywords": ["ai", "creation", "harness", "mcp", "host-adapter"]
 }

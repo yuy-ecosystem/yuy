@@ -102,4 +102,4 @@ The repository currently publishes `createHarness(host)` host orchestration, a p
 
 ## License
 
-[Apache License 2.0](LICENSE)
+[MIT License](LICENSE)
